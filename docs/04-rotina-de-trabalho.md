@@ -19,7 +19,14 @@ O que fazer antes, durante e depois de qualquer mudança no Bergatrix ou num app
 
    Teste que precisa de Docker é no notebook. No PC do trabalho só dá para editar, revisar e publicar.
 3. **Saber onde a mudança mora:**
-   - **Código de um app com repositório próprio** (`03-apps/bergastream`, `berganews`, `doberga`, `transcriptor`, `drop`, `legendarr`): vai no repositório do app. Aqui só se atualiza o ponteiro do submódulo ([03-padrao-stacks.md](03-padrao-stacks.md#apps-com-repositório-próprio-submódulo)).
+   - **Código de um app com repositório próprio** (`03-apps/bergastream`, `berganews`, `doberga`, `transcriptor`, `drop`, `legendarr`): vai no repositório do app, num **clone fora do Bergatrix**:
+
+     | Máquina | Onde ficam os clones |
+     |---|---|
+     | Notebook (Linux) | `~/Documentos/<app>` (ex.: `~/Documentos/bergastream`, `~/Documentos/Bergapipe`) |
+     | PC do trabalho (Windows) | `Documentos\Repos\<app>` |
+
+     Nunca edite em `03-apps/<app>`: lá é só o checkout do submódulo, que o Bergatrix aponta para um commit. Sem o clone, clone antes de começar. Aqui só se atualiza o ponteiro do submódulo depois do push do app ([03-padrao-stacks.md](03-padrao-stacks.md#apps-com-repositório-próprio-submódulo)).
    - **O que é só deste servidor** (rotas, redes, rótulos, versões de imagem de terceiros, docs): vai no Bergatrix.
 4. **Ler o que já existe:** o documento da área em `docs/` e o compose da stack. O compose vale mais que o documento.
 
@@ -29,7 +36,7 @@ Antes de escrever código, decida com quem pediu **o que** vai ser feito e **ond
 
 ### Funcionalidade num app que já existe
 
-1. No repositório do app (`Documentos\Repos\<app>` ou a pasta do submódulo), seguindo o `CLAUDE.md` de lá.
+1. No clone do app fora do Bergatrix (veja "Saber onde a mudança mora"), seguindo o `CLAUDE.md` de lá. Nunca na pasta do submódulo.
 2. Testes do app passando (e `flutter analyze`, nos apps Flutter) antes de dizer que está pronto.
 3. Commit e push no app; no Bergatrix, o ponteiro do submódulo (o Dependabot também abre o PR sozinho).
 4. Se a mudança pede algo novo no servidor (variável no `.env`, rede, pasta), escreva no README do app e, se for passo de uma vez, em [migracoes.md](migracoes.md).
@@ -42,7 +49,7 @@ Siga o [checklist de stack nova](03-padrao-stacks.md#checklist-de-stack-nova): p
 
 O caminho seguido pelo Bergastream, Berganews, Doberga, Transcriptor, Drop e Legendarr:
 
-1. **Repositório** `Agelinena/<app>` (privado até a primeira revisão; depois público), em `Documentos\Repos\<app>`, com:
+1. **Repositório** `Agelinena/<app>` (privado até a primeira revisão; depois público), clonado fora do Bergatrix (`~/Documentos/<app>` no notebook, `Documentos\Repos\<app>` no PC do trabalho), com:
    - `docker-compose.yml` **genérico**: funciona sozinho, com uma porta (`WEB_PORT`, 8080), dados em `./data` (`${APPDATA_PATH:-./data}`), redes próprias (`<app>-internal` com `internal: true`, `<app>-egress` se precisar de internet), nada de `bergatrix-*`, Traefik ou domínio. Sem `:?` em variável que o ajuste do servidor troca (a interpolação roda antes da junção dos arquivos);
    - `.env.example` sem valores reais, `README.md` (o que é, o que precisa, subir, atualizar, testes), `LICENSE` (AGPL-3.0), `.gitignore` (`.env`, `/data/`), `.gitattributes` (`* text=auto eol=lf`);
    - `CLAUDE.md` com as regras de conversa (copie o de outro app e troque o nome);
