@@ -59,7 +59,7 @@ x-app-env: &app-env
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: pricebuddy-db
     restart: unless-stopped
     labels:
