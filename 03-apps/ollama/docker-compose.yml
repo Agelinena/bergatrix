@@ -4,7 +4,7 @@
 # PriceBuddy, que só deixa conversar com um modelo já baixado).
 services:
   ollama:
-    image: ollama/ollama:0.40.16
+    image: ollama/ollama:0.40.19
     container_name: ollama
     restart: unless-stopped
     volumes:

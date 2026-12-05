@@ -166,7 +166,7 @@ services:
         condition: service_completed_successfully
 
   loki:
-    image: grafana/loki:3.7.10
+    image: grafana/loki:3.7.11
     container_name: monitor-loki
     restart: unless-stopped
     security_opt:
@@ -375,7 +375,7 @@ services:
 
   # API do OPNsense: gateways, interfaces, pf, serviços, WireGuard, firmware
   opnsense-exporter:
-    image: ghcr.io/athennamind/opnsense-exporter:0.0.20
+    image: ghcr.io/athennamind/opnsense-exporter:0.0.23
     container_name: monitor-opnsense-exporter
     restart: unless-stopped
     security_opt:
