@@ -142,7 +142,7 @@ services:
       - "traefik.http.services.collabora.loadbalancer.server.port=9980"
 
   db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: nextcloud-db
     restart: unless-stopped
     labels:
