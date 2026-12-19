@@ -34,7 +34,7 @@ services:
   # Baixa as bases de país e operadora dos IPs (DB-IP Lite, grátis, formato
   # MaxMind) para o Alloy. Só baixa de novo quando passam de 32 dias. Termina.
   geoip:
-    image: alpine:3.24
+    image: alpine:3.25
     container_name: monitor-geoip
     restart: "no"
     user: "${PUID}:${PGID}"
@@ -46,7 +46,7 @@ services:
     command: ["sh", "/baixar-geoip.sh"]
 
   grafana:
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.0
     container_name: monitor-grafana
     restart: unless-stopped
     security_opt:
@@ -130,7 +130,7 @@ services:
       - "traefik.http.services.grafana.loadbalancer.server.port=3000"
 
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     container_name: monitor-prometheus
     restart: unless-stopped
     security_opt:
@@ -166,7 +166,7 @@ services:
         condition: service_completed_successfully
 
   loki:
-    image: grafana/loki:3.7.10
+    image: grafana/loki:3.7.11
     container_name: monitor-loki
     restart: unless-stopped
     security_opt:
@@ -183,7 +183,7 @@ services:
   # Coleta os logs: containers, journal do servidor, access.log do Traefik e o
   # syslog do OPNsense (5140) e da VPS (5141), e manda para o Loki.
   alloy:
-    image: grafana/alloy:v1.22.0
+    image: grafana/alloy:v1.23.0
     container_name: monitor-alloy
     restart: unless-stopped
     security_opt:
@@ -281,7 +281,7 @@ services:
   # Testes de fora para dentro: ping (VPS, OPNsense, Proxmox, OMV) e HTTPS dos
   # sites pelo caminho público (validade do certificado incluída).
   blackbox:
-    image: prom/blackbox-exporter:v0.29.1
+    image: prom/blackbox-exporter:v0.30.0
     container_name: monitor-blackbox
     restart: unless-stopped
     security_opt:
@@ -375,7 +375,7 @@ services:
 
   # API do OPNsense: gateways, interfaces, pf, serviços, WireGuard, firmware
   opnsense-exporter:
-    image: ghcr.io/athennamind/opnsense-exporter:0.0.20
+    image: ghcr.io/athennamind/opnsense-exporter:0.0.23
     container_name: monitor-opnsense-exporter
     restart: unless-stopped
     security_opt:
